@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发者工具箱 - JSON、时间戳、Base64、二维码等免费在线工具</title>
+<meta name="description" content="免费在线开发者工具箱：JSON 格式化与校验、时间戳转换、Base64 编解码、URL 编解码、二维码生成、正则表达式测试、随机密码生成、颜色 HEX/RGB 互转、SHA-256 计算，全部在浏览器本地运行，无需上传数据。">
+<meta name="keywords" content="开发者工具,JSON格式化,时间戳转换,Base64编解码,URL编解码,二维码生成,正则测试,随机密码,SHA-256,颜色转换">
+<link rel="canonical" href="https://821918.xyz/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "开发者工具箱", "url": "https://821918.xyz/", "inLanguage": "zh-CN", "description": "免费在线开发者工具箱：JSON 格式化与校验、时间戳转换、Base64 编解码、URL 编解码、二维码生成、正则表达式测试、随机密码生成、颜色 HEX/RGB 互转、SHA-256 计算，全部在浏览器本地运行，无需上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "开发者工具箱", "url": "https://821918.xyz/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线开发者工具箱：JSON 格式化与校验、时间戳转换、Base64 编解码、URL 编解码、二维码生成、正则表达式测试、随机密码生成、颜色 HEX/RGB 互转、SHA-256 计算，全部在浏览器本地运行，无需上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JSON 格式化", "item": "https://821918.xyz/tools/json/"}, {"@type": "ListItem", "position": 2, "name": "时间戳转换", "item": "https://821918.xyz/tools/timestamp/"}, {"@type": "ListItem", "position": 3, "name": "Base64 编解码", "item": "https://821918.xyz/tools/base64/"}, {"@type": "ListItem", "position": 4, "name": "URL 编解码", "item": "https://821918.xyz/tools/url/"}, {"@type": "ListItem", "position": 5, "name": "二维码生成", "item": "https://821918.xyz/tools/qrcode/"}, {"@type": "ListItem", "position": 6, "name": "正则表达式测试", "item": "https://821918.xyz/tools/regex/"}, {"@type": "ListItem", "position": 7, "name": "随机密码生成", "item": "https://821918.xyz/tools/password/"}, {"@type": "ListItem", "position": 8, "name": "颜色转换", "item": "https://821918.xyz/tools/color/"}, {"@type": "ListItem", "position": 9, "name": "SHA-256 计算", "item": "https://821918.xyz/tools/sha256/"}, {"@type": "ListItem", "position": 10, "name": "UUID 生成器", "item": "https://821918.xyz/tools/uuid/"}, {"@type": "ListItem", "position": 11, "name": "2048 小游戏", "item": "https://821918.xyz/games/2048/"}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>开发者工具箱</h1>
+<p>JSON、时间戳、Base64、URL、二维码、正则、密码、颜色、SHA-256 —— 免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<div class="cards">
+<a class="card" href="https://821918.xyz/tools/json/"><h2>JSON 格式化</h2><p>免费在线 JSON 格式化工具：粘贴 JSON 文本，一键格式化、压缩和校验格式是否正确，全部在浏览器本地运行，不上传数据。</p></a><a class="card" href="https://821918.xyz/tools/timestamp/"><h2>时间戳转换</h2><p>免费在线时间戳转换工具：Unix 时间戳（秒/毫秒）与北京时间互转，一键获取当前时间戳，全部本地计算，不上传数据。</p></a><a class="card" href="https://821918.xyz/tools/base64/"><h2>Base64 编解码</h2><p>免费在线 Base64 编解码工具：支持中文的 Base64 编码与解码，全部在浏览器本地完成，不上传数据。</p></a><a class="card" href="https://821918.xyz/tools/url/"><h2>URL 编解码</h2><p>免费在线 URL 编解码工具：对网址中的中文和特殊字符进行编码，或把编码后的网址还原，全部本地运行，不上传数据。</p></a><a class="card" href="https://821918.xyz/tools/qrcode/"><h2>二维码生成</h2><p>免费在线二维码生成器：输入网址或任意文本，一键生成二维码图片，可直接保存使用，全部在浏览器本地生成。</p></a><a class="card" href="https://821918.xyz/tools/regex/"><h2>正则表达式测试</h2><p>免费在线正则表达式测试工具：输入正则表达式和测试文本，实时查看是否匹配以及匹配到的内容，支持 g/i/m 修饰符。</p></a><a class="card" href="https://821918.xyz/tools/password/"><h2>随机密码生成</h2><p>免费在线随机密码生成器：自定义长度和字符类型，在浏览器本地生成高强度随机密码，不上传、不记录。</p></a><a class="card" href="https://821918.xyz/tools/color/"><h2>颜色转换</h2><p>免费在线颜色转换工具：十六进制 HEX 颜色与 RGB 颜色互转，实时预览颜色效果，适合前端开发和设计使用。</p></a><a class="card" href="https://821918.xyz/tools/sha256/"><h2>SHA-256 计算</h2><p>免费在线 SHA-256 计算工具：计算任意文本的 SHA-256 哈希值，常用于校验内容或密码摘要，全部本地计算，不上传数据。</p></a><a class="card" href="https://821918.xyz/tools/uuid/"><h2>UUID 生成器</h2><p>免费在线 UUID 生成器：一键批量生成 UUID v4，支持大写、无连字符格式，全部在浏览器本地生成，不上传数据。</p></a><a class="card" href="https://821918.xyz/games/2048/"><h2>2048 小游戏</h2><p>免费在线玩 2048：滑动或方向键合并相同数字，冲刺 2048。手机电脑打开就能玩，最高分自动保存。</p></a>
+</div>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>关于本站</h2>
+<p>开发者工具箱收录了开发工作中最常用的 10 个免费在线小工具：JSON 格式化、时间戳转换、Base64 编解码、URL 编解码、二维码生成、正则表达式测试、随机密码生成、颜色 HEX/RGB 互转、SHA-256 计算、UUID 生成。每个工具都有独立页面，打开就能用，不用注册、不用安装。</p>
+<p>本站所有工具都在浏览器本地运行，你输入的内容不会上传到任何服务器，接口返回、密码、密钥这类敏感内容也可以放心处理。工具按需打开，手机和电脑都能用，适合日常开发、调试和学习。</p>
+<p>如果你经常用到某个工具，可以直接收藏它的独立页面，下次从书签打开更快。遇到问题或想增加新工具，可以通过页面反馈告诉我们，我们会持续补充更多实用的开发者小工具。</p>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+
+</body>
+</html>
