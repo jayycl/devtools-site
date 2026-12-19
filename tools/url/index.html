@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL 编解码在线工具 - 免费 URL 编码解码</title>
+<meta name="description" content="免费在线 URL 编解码工具：对网址中的中文和特殊字符进行编码，或把编码后的网址还原，全部本地运行，不上传数据。">
+<meta name="keywords" content="URL编码,URL解码,URL在线编码,网址编码,URL decode">
+<link rel="canonical" href="https://821918.xyz/tools/url/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL 编解码", "url": "https://821918.xyz/tools/url/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线 URL 编解码工具：对网址中的中文和特殊字符进行编码，或把编码后的网址还原，全部本地运行，不上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "URL 编解码", "item": "https://821918.xyz/tools/url/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么时候需要 URL 编码？", "acceptedAnswer": {"@type": "Answer", "text": "网址里有中文、空格、&、= 等特殊字符时要先编码，否则链接会断掉或参数解析错误。"}}, {"@type": "Question", "name": "URL 编码和 Base64 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "URL 编码只处理网址里的特殊字符，Base64 是把任意内容转成纯字母数字，两者用途不同。"}}, {"@type": "Question", "name": "解码失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查百分号后面是不是合法的十六进制字符，确认字符串没有被重复编码或截断。"}}, {"@type": "Question", "name": "编码整条网址可以吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，但冒号和斜杠也会被编码。只想编码参数时，建议只粘贴参数值。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; URL 编解码</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button class="active">URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-url">
+<h1>URL 编解码</h1>
+<p class="desc">对网址中的中文和特殊字符进行编码，或把编码后的网址还原。</p>
+<label for="urlInput">输入文本</label>
+<textarea id="urlInput" placeholder="例如：https://example.com/搜索?q=开发者工具"></textarea>
+<div class="row">
+<button class="btn" onclick="urlEncode()">编码</button>
+<button class="btn secondary" onclick="urlDecode()">解码</button>
+<button class="btn secondary" onclick="copyText('urlOutput')">复制结果</button>
+</div>
+<label>结果</label>
+<div class="output" id="urlOutput">结果会显示在这里。</div>
+<div class="msg" id="urlMsg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>网址里出现中文、空格、&amp;、= 这类字符时，必须先编码才能正常传输，否则链接会断掉、参数会解析错。比如搜索链接里的「开发者工具」要变成 %E5%BC%80%E5%8F%91%E8%80%85%E5%B7%A5%E5%85%B7 才能放进 URL。这个工具就是做这个转换的，编码后可以直接拼进链接，解码则把一串百分号还原成能读懂的原文，方便排查问题。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，把要处理的文本或网址粘贴到输入框；第二步，点「编码」把中文和特殊字符转成百分号形式，点「解码」则反向还原；第三步，点「复制结果」使用。编码整段网址时，冒号和斜杠也会被编码，如果只想编码参数部分，建议只粘贴参数值，不要粘贴整条 URL。</p>
+<h3>常见注意点</h3>
+<p>如果解码时提示失败，通常是百分号后面跟的不是合法的十六进制字符，或者字符串被重复编码过，可以先检查一下原文。编码结果里的 %20 是空格，+ 号在查询参数里也常表示空格，两者含义接近但场景不同，拼接口参数时按接口文档的要求选。所有处理都在本地完成，不上传数据。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>什么时候需要 URL 编码？</h3>
+<p>网址里有中文、空格、&、= 等特殊字符时要先编码，否则链接会断掉或参数解析错误。</p>
+<h3>URL 编码和 Base64 有什么区别？</h3>
+<p>URL 编码只处理网址里的特殊字符，Base64 是把任意内容转成纯字母数字，两者用途不同。</p>
+<h3>解码失败怎么办？</h3>
+<p>检查百分号后面是不是合法的十六进制字符，确认字符串没有被重复编码或截断。</p>
+<h3>编码整条网址可以吗？</h3>
+<p>可以，但冒号和斜杠也会被编码。只想编码参数时，建议只粘贴参数值。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/base64/">Base64 编解码</a><a href="https://821918.xyz/tools/qrcode/">二维码生成</a><a href="https://821918.xyz/tools/json/">JSON 格式化</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// URL
+function urlEncode(){var v=document.getElementById('urlInput').value;if(!v){setMsg('urlMsg','请先输入文本');return;}try{document.getElementById('urlOutput').textContent=encodeURIComponent(v);setMsg('urlMsg','编码成功',true);}catch(e){setMsg('urlMsg','编码失败：'+e.message);}}
+function urlDecode(){var v=document.getElementById('urlInput').value.trim();if(!v){setMsg('urlMsg','请先输入文本');return;}try{document.getElementById('urlOutput').textContent=decodeURIComponent(v);setMsg('urlMsg','解码成功',true);}catch(e){document.getElementById('urlOutput').textContent='';setMsg('urlMsg','解码失败：不是有效的 URL 编码文本');}}
+</script>
+</body>
+</html>
