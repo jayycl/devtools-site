@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 编解码在线工具 - 支持中文的 Base64 编码解码</title>
+<meta name="description" content="免费在线 Base64 编解码工具：支持中文的 Base64 编码与解码，全部在浏览器本地完成，不上传数据。">
+<meta name="keywords" content="Base64编码,Base64解码,Base64在线,Base64中文">
+<link rel="canonical" href="https://821918.xyz/tools/base64/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 编解码", "url": "https://821918.xyz/tools/base64/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线 Base64 编解码工具：支持中文的 Base64 编码与解码，全部在浏览器本地完成，不上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Base64 编解码", "item": "https://821918.xyz/tools/base64/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Base64 编码支持中文吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持，本工具对中文做了专门处理，编码后再解码能完整还原中文，不会乱码。"}}, {"@type": "Question", "name": "Base64 是加密吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是，Base64 只是编码，任何人都能解开，不要用它来保护密码、密钥等敏感信息。"}}, {"@type": "Question", "name": "解码失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "检查字符串首尾有没有多余空格或换行、是不是被截断，确认是完整的 Base64 文本再解码。"}}, {"@type": "Question", "name": "Base64 编码后会变长吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，编码后大约比原文长三分之一，这是 Base64 格式本身的特点。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; Base64 编解码</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button class="active">Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-base64">
+<h1>Base64 编解码</h1>
+<p class="desc">支持中文的 Base64 编码与解码，全部本地完成。</p>
+<label for="b64Input">输入文本</label>
+<textarea id="b64Input" placeholder="输入要编码或解码的文本"></textarea>
+<div class="row">
+<button class="btn" onclick="b64Encode()">编码</button>
+<button class="btn secondary" onclick="b64Decode()">解码</button>
+<button class="btn secondary" onclick="copyText('b64Output')">复制结果</button>
+</div>
+<label>结果</label>
+<div class="output" id="b64Output">结果会显示在这里。</div>
+<div class="msg" id="b64Msg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>Base64 是一种把任意内容转成纯字母、数字和加号、斜杠的编码方式，常见于接口传参、图片转 data URI、配置文件里嵌小文件。手工编解码很麻烦，而且中文直接编码容易乱码。这个工具一键完成编码和解码，并且对中文做了专门处理，编码后再解码能完整还原中文。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，在输入框粘贴或输入文本，中文、英文、符号都可以；第二步，点「编码」得到 Base64 字符串，点「解码」则把 Base64 字符串还原成原文；第三步，点「复制结果」把结果用到代码或接口里。编码和解码共用同一个输入框，切换时记得换一下按钮。</p>
+<h3>常见注意点</h3>
+<p>解码时如果提示「不是有效的 Base64 文本」，多半是复制时多了空格、换行，或者字符串被截断了，先检查首尾有没有多余字符。Base64 只是编码不是加密，任何人拿到编码结果都能解开，千万不要用它来“加密”密码、密钥这类敏感信息。所有编解码都在浏览器本地完成，内容不会上传。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>Base64 编码支持中文吗？</h3>
+<p>支持，本工具对中文做了专门处理，编码后再解码能完整还原中文，不会乱码。</p>
+<h3>Base64 是加密吗？</h3>
+<p>不是，Base64 只是编码，任何人都能解开，不要用它来保护密码、密钥等敏感信息。</p>
+<h3>解码失败怎么办？</h3>
+<p>检查字符串首尾有没有多余空格或换行、是不是被截断，确认是完整的 Base64 文本再解码。</p>
+<h3>Base64 编码后会变长吗？</h3>
+<p>会，编码后大约比原文长三分之一，这是 Base64 格式本身的特点。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/json/">JSON 格式化</a><a href="https://821918.xyz/tools/url/">URL 编解码</a><a href="https://821918.xyz/tools/sha256/">SHA-256 计算</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// Base64
+function b64Encode(){var v=document.getElementById('b64Input').value;if(!v){setMsg('b64Msg','请先输入文本');return;}try{document.getElementById('b64Output').textContent=btoa(unescape(encodeURIComponent(v)));setMsg('b64Msg','编码成功',true);}catch(e){setMsg('b64Msg','编码失败：'+e.message);}}
+function b64Decode(){var v=document.getElementById('b64Input').value.trim();if(!v){setMsg('b64Msg','请先输入 Base64 文本');return;}try{document.getElementById('b64Output').textContent=decodeURIComponent(escape(atob(v)));setMsg('b64Msg','解码成功',true);}catch(e){document.getElementById('b64Output').textContent='';setMsg('b64Msg','解码失败：不是有效的 Base64 文本');}}
+</script>
+</body>
+</html>
