@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二维码生成器在线 - 免费生成网址和文本二维码</title>
+<meta name="description" content="免费在线二维码生成器：输入网址或任意文本，一键生成二维码图片，可直接保存使用，全部在浏览器本地生成。">
+<meta name="keywords" content="二维码生成,二维码生成器,网址二维码,免费二维码">
+<link rel="canonical" href="https://821918.xyz/tools/qrcode/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "二维码生成", "url": "https://821918.xyz/tools/qrcode/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线二维码生成器：输入网址或任意文本，一键生成二维码图片，可直接保存使用，全部在浏览器本地生成。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "二维码生成", "item": "https://821918.xyz/tools/qrcode/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "二维码可以放网址吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，最常见的用法就是放网址，手机扫码直接打开，比手动输入网址方便。"}}, {"@type": "Question", "name": "生成的二维码能保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "能，在二维码图片上右键另存为即可，保存后可以放到文档、海报或演示文稿里。"}}, {"@type": "Question", "name": "二维码内容太长怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "内容越长图案越密集，太小会扫不出来，建议用短链接，文字也不要太长。"}}, {"@type": "Question", "name": "生成二维码需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "需要加载一次二维码组件，要能访问 CDN。如果提示加载失败，请检查网络后刷新再试。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; 二维码生成</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button class="active">二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-qrcode">
+<h1>二维码生成</h1>
+<p class="desc">输入网址或任意文本，生成二维码图片。需要加载二维码组件，若网络无法加载组件会提示。</p>
+<label for="qrInput">文本 / 网址</label>
+<input type="text" id="qrInput" placeholder="例如：https://example.com">
+<div class="row"><button class="btn" onclick="makeQR()">生成二维码</button></div>
+<div id="qrBox"></div>
+<div class="msg" id="qrMsg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>分享链接、Wi-Fi 信息、活动海报、收款码入口时，二维码比一长串网址方便得多，手机一扫就能打开。这个工具输入网址或任意文本就能生成二维码，不用下载 App、不用注册，生成的图可以直接右键保存，放到文档、海报或演示文稿里。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，在输入框填网址或任意文本，例如 https://821918.xyz/；第二步，点「生成二维码」，页面下方就会出现二维码图片；第三步，在二维码图片上右键另存为，保存成图片使用。换内容时直接改输入框再点一次生成即可。</p>
+<h3>常见注意点</h3>
+<p>二维码里的内容越长，图案越密集，打印太小可能扫不出来，网址尽量用短链接，文字内容不要太长。生成二维码需要加载一个二维码组件，页面要能访问 CDN 才能正常工作，如果提示组件加载失败，请检查网络后刷新页面再试。生成的二维码只在你的浏览器里生成，不会上传内容。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>二维码可以放网址吗？</h3>
+<p>可以，最常见的用法就是放网址，手机扫码直接打开，比手动输入网址方便。</p>
+<h3>生成的二维码能保存吗？</h3>
+<p>能，在二维码图片上右键另存为即可，保存后可以放到文档、海报或演示文稿里。</p>
+<h3>二维码内容太长怎么办？</h3>
+<p>内容越长图案越密集，太小会扫不出来，建议用短链接，文字也不要太长。</p>
+<h3>生成二维码需要联网吗？</h3>
+<p>需要加载一次二维码组件，要能访问 CDN。如果提示加载失败，请检查网络后刷新再试。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/url/">URL 编解码</a><a href="https://821918.xyz/tools/password/">随机密码生成</a><a href="https://821918.xyz/tools/color/">颜色转换</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js"></script>
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// 二维码
+function makeQR(){
+  var v=document.getElementById('qrInput').value.trim();
+  if(!v){setMsg('qrMsg','请先输入文本或网址');return;}
+  if(typeof QRCode==='undefined'){setMsg('qrMsg','二维码组件加载失败，请检查网络后刷新页面重试（需要能访问 CDN）');return;}
+  try{
+    var box=document.getElementById('qrBox');
+    box.innerHTML='';
+    new QRCode(box,{text:v,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+    setMsg('qrMsg','生成成功',true);
+  }catch(e){setMsg('qrMsg','生成失败：'+e.message);}
+}
+</script>
+</body>
+</html>
