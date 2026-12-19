@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHA-256 计算工具在线 - 免费计算文本 SHA-256 哈希值</title>
+<meta name="description" content="免费在线 SHA-256 计算工具：计算任意文本的 SHA-256 哈希值，常用于校验内容或密码摘要，全部本地计算，不上传数据。">
+<meta name="keywords" content="SHA-256,SHA256计算,哈希计算,hash在线,SHA256在线">
+<link rel="canonical" href="https://821918.xyz/tools/sha256/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "SHA-256 计算", "url": "https://821918.xyz/tools/sha256/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线 SHA-256 计算工具：计算任意文本的 SHA-256 哈希值，常用于校验内容或密码摘要，全部本地计算，不上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "SHA-256 计算", "item": "https://821918.xyz/tools/sha256/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SHA-256 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "一种哈希算法，把任意文本算成固定 64 位十六进制字符，内容差一个字结果就完全不同。"}}, {"@type": "Question", "name": "SHA-256 能反推原文吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，它是单向的，只能算不能还原，适合校验和摘要，不适合加密后还原。"}}, {"@type": "Question", "name": "比对失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "先检查首尾有没有多余空格或换行，哈希对内容极其敏感，多一个空白结果就完全不同。"}}, {"@type": "Question", "name": "计算结果会上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会，计算优先用浏览器内置加密接口，全程本地完成，内容不上传。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; SHA-256 计算</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button class="active">SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-sha256">
+<h1>SHA-256 计算</h1>
+<p class="desc">计算任意文本的 SHA-256 哈希值，常用于校验文件内容或密码摘要。优先使用浏览器内置加密接口，不可用时使用内置纯 JS 实现。</p>
+<label for="shaInput">输入文本</label>
+<textarea id="shaInput" placeholder="输入要计算哈希的文本"></textarea>
+<div class="row"><button class="btn" onclick="calcSha256()">计算 SHA-256</button>
+<button class="btn secondary" onclick="copyText('shaOutput')">复制结果</button></div>
+<label>结果</label>
+<div class="output" id="shaOutput">结果会显示在这里。</div>
+<div class="msg" id="shaMsg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>SHA-256 是一种哈希算法，能把任意文本算成一串固定 64 位的十六进制字符，内容差一个字结果就完全不同。常用来校验文件有没有被改过、核对下载内容是否完整，或者给密码做摘要存储。这个工具输入文本就能算出 SHA-256，不用装任何软件。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，在输入框粘贴或输入要计算的文本；第二步，点「计算 SHA-256」，结果会显示在下方；第三步，点「复制结果」，拿去和对方提供的哈希值比对，完全一致说明内容没有被改过。换文本时直接改输入框再点一次计算。</p>
+<h3>常见注意点</h3>
+<p>哈希值对内容极其敏感，多一个空格、少一个换行，结果都会完全不同，比对失败时先检查首尾有没有多余空白。SHA-256 是单向的，只能算不能反推原文，所以它适合做校验和摘要，不适合用来“加密后还原”数据。计算优先用浏览器内置加密接口，不可用时会自动用内置纯 JS 实现，全程本地计算，不上传内容。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>SHA-256 是什么？</h3>
+<p>一种哈希算法，把任意文本算成固定 64 位十六进制字符，内容差一个字结果就完全不同。</p>
+<h3>SHA-256 能反推原文吗？</h3>
+<p>不能，它是单向的，只能算不能还原，适合校验和摘要，不适合加密后还原。</p>
+<h3>比对失败怎么办？</h3>
+<p>先检查首尾有没有多余空格或换行，哈希对内容极其敏感，多一个空白结果就完全不同。</p>
+<h3>计算结果会上传吗？</h3>
+<p>不会，计算优先用浏览器内置加密接口，全程本地完成，内容不上传。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/password/">随机密码生成</a><a href="https://821918.xyz/tools/json/">JSON 格式化</a><a href="https://821918.xyz/tools/base64/">Base64 编解码</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// SHA-256
+function sha256Pure(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var maxWord=Math.pow(2,32),result='';
+  var words=[],asciiBitLength=ascii.length*8;
+  var hash=sha256Pure.h=sha256Pure.h||[],k=sha256Pure.k=sha256Pure.k||[];
+  var primeCounter=k.length,isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate){isComposite[i]=candidate;}
+      hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56)ascii+='\x00';
+  for(var i2=0;i2<ascii.length;i2++){
+    var j=ascii.charCodeAt(i2);if(j>>8)return '';
+    words[i2>>2]|=j<<((3-i2)%4)*8;
+  }
+  words[words.length]=((asciiBitLength/maxWord)|0);
+  words[words.length]=(asciiBitLength);
+  for(var j2=0;j2<words.length;){
+    var w=words.slice(j2,j2+=16),oldHash=hash;
+    hash=hash.slice(0,8);
+    for(var i3=0;i3<64;i3++){
+      var w15=w[i3-15],w2=w[i3-2];
+      var a=hash[0],e=hash[4];
+      var temp1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i3]+(w[i3]=(i3<16)?w[i3]:(w[i3-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i3-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;
+    }
+    for(var i4=0;i4<8;i4++)hash[i4]=(hash[i4]+oldHash[i4])|0;
+  }
+  for(var i5=0;i5<8;i5++)for(var j3=3;j3+1;j3--){var b=(hash[i5]>>(j3*8))&255;result+=((b<16)?0:'')+b.toString(16);}
+  return result;
+}
+async function calcSha256(){
+  var v=document.getElementById('shaInput').value;
+  if(!v){setMsg('shaMsg','请先输入文本');return;}
+  try{
+    if(window.crypto&&crypto.subtle){
+      var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+      var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      document.getElementById('shaOutput').textContent=hex;
+      setMsg('shaMsg','计算成功',true);
+      return;
+    }
+  }catch(e){}
+  var utf8=unescape(encodeURIComponent(v));
+  var hex2=sha256Pure(utf8);
+  if(!hex2){setMsg('shaMsg','计算失败，请使用 HTTPS 访问或换个浏览器重试');return;}
+  document.getElementById('shaOutput').textContent=hex2;
+  setMsg('shaMsg','计算成功（使用内置实现）',true);
+}
+</script>
+</body>
+</html>
