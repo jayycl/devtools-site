@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫雷小游戏在线玩 - 免费网页版扫雷</title>
+<meta name="description" content="免费在线玩扫雷小游戏：经典扫雷规则，初级、中级、高级三种难度，手机电脑打开就能玩，无需下载，最佳成绩自动保存。">
+<meta name="keywords" content="扫雷,扫雷小游戏,扫雷在线玩,网页版扫雷,益智小游戏">
+<link rel="canonical" href="https://821918.xyz/games/minesweeper/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "扫雷小游戏", "url": "https://821918.xyz/games/minesweeper/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线玩扫雷小游戏：经典扫雷规则，三种难度，手机电脑打开就能玩，无需下载。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "扫雷小游戏", "item": "https://821918.xyz/games/minesweeper/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "扫雷怎么玩？", "acceptedAnswer": {"@type": "Answer", "text": "点击格子翻开它，数字表示周围 8 个格子里有几颗雷。推断出雷的位置后插上旗子，把所有没雷的格子都翻开就赢了，踩到雷则游戏结束。"}}, {"@type": "Question", "name": "手机上怎么插旗？", "acceptedAnswer": {"@type": "Answer", "text": "点页面上的「插旗模式」按钮切换，或者长按格子插旗；电脑上用鼠标右键插旗。"}}, {"@type": "Question", "name": "第一下会踩到雷吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。雷在第一次点击之后才布置，并且避开你点的格子和它周围一圈，第一下永远安全。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:640px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.game{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.game h1{margin:0 0 6px;font-size:22px}
+.game p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+.scorebar{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}
+.scorebox{flex:1;background:#111827;color:#fff;border-radius:8px;text-align:center;padding:8px 4px}
+.scorebox .label{font-size:12px;color:#9ca3af}
+.scorebox .value{font-size:22px;font-weight:700;line-height:1.2}
+button.btn{background:#2563eb;color:#fff;border:0;padding:0 16px;border-radius:8px;cursor:pointer;font-size:15px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn.on{background:#dc2626;color:#fff}
+button.btn:hover{opacity:.92}
+.levels{display:flex;gap:8px;margin-bottom:14px}
+.levels button{flex:1;padding:8px 0;border:1px solid #d1d5db;background:#fff;border-radius:8px;cursor:pointer;font-size:14px;color:#374151}
+.levels button.on{background:#111827;color:#fff;border-color:#111827}
+.boardwrap{position:relative;margin:0 auto}
+.board{display:grid;gap:2px;background:#9ca3af;padding:2px;border-radius:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.cell{aspect-ratio:1;border:0;border-radius:3px;background:#d1d5db;cursor:pointer;font-weight:700;font-size:clamp(11px,3.4vw,17px);display:flex;align-items:center;justify-content:center;padding:0;color:#111827}
+.cell:hover{background:#e5e7eb}
+.cell.open{background:#f3f4f6;cursor:default}
+.cell.mine{background:#dc2626;color:#fff}
+.cell.flag{background:#fde68a}
+.cell.n1{color:#2563eb}.cell.n2{color:#16a34a}.cell.n3{color:#dc2626}.cell.n4{color:#1e3a8a}
+.cell.n5{color:#7f1d1d}.cell.n6{color:#0f766e}.cell.n7{color:#111827}.cell.n8{color:#6b7280}
+.overlay{position:absolute;inset:0;background:rgba(243,244,246,.85);border-radius:8px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
+.overlay.show{display:flex}
+.overlay .title{font-size:30px;font-weight:800;color:#111827}
+.overlay .sub{font-size:15px;color:#374151}
+.overlay button{padding:10px 20px}
+.hint{text-align:center;color:#6b7280;font-size:13px;margin:12px 0 0}
+.guide,.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2,.faq h2{margin:0 0 10px;font-size:18px}
+.guide h3,.faq h3{margin:16px 0 6px;font-size:15px}
+.guide p,.faq p{margin:0 0 10px;color:#374151;font-size:14px}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具与小游戏，打开就能用，不用下载。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; 扫雷小游戏</nav>
+<div class="ad">广告位（顶部横幅）</div>
+<section class="game">
+<h1>扫雷小游戏</h1>
+<p class="desc">经典扫雷：翻开格子看数字推断雷的位置，插旗标记，把所有没雷的格子翻开就赢。第一下永远不会踩雷。</p>
+<div class="levels" id="levels">
+<button type="button" data-level="easy" class="on">初级 9×9</button>
+<button type="button" data-level="medium">中级 16×16</button>
+<button type="button" data-level="hard">高级 16×30</button>
+</div>
+<div class="scorebar">
+<div class="scorebox"><div class="label">剩余雷数</div><div class="value" id="minesLeft">10</div></div>
+<div class="scorebox"><div class="label">用时（秒）</div><div class="value" id="timer">0</div></div>
+<div class="scorebox"><div class="label">最佳（秒）</div><div class="value" id="best">-</div></div>
+<button class="btn secondary" id="flagBtn" type="button">🚩 插旗模式</button>
+<button class="btn" id="newBtn" type="button">新游戏</button>
+</div>
+<div class="boardwrap">
+<div class="board" id="board" aria-label="扫雷棋盘"></div>
+<div class="overlay" id="overlay">
+<div class="title" id="overlayTitle"></div>
+<div class="sub" id="overlaySub"></div>
+<button class="btn" id="againBtn" type="button">再来一局</button>
+</div>
+</div>
+<p class="hint">手机：点格子翻开，长按或开「插旗模式」插旗。电脑：左键翻开，右键插旗。</p>
+</section>
+<div class="ad">广告位（内容中）</div>
+<section class="guide">
+<h2>玩法说明</h2>
+<h3>规则</h3>
+<p>棋盘里埋着若干颗雷。翻开一个格子后出现的数字，表示它周围 8 个格子里共有几颗雷。空白格子周围没有雷，会自动连片翻开。把所有没雷的格子都翻开获胜；踩到雷游戏结束。旗子只是标记，插错不扣分，但会影响你的判断。</p>
+<h3>入门技巧</h3>
+<p>先从角落和边缘的数字推起：数字 1 贴着墙、周围只剩一个未翻格子时，那个格子必是雷；一个数字周围插的旗数已经等于数字本身时，剩下未翻的格子全都安全，可以放心点。遇到 1-2-1 排列，雷在两个 1 的正前方。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>扫雷怎么玩？</h3>
+<p>点击格子翻开它，数字表示周围 8 个格子里有几颗雷。推断出雷的位置后插上旗子，把所有没雷的格子都翻开就赢了，踩到雷则游戏结束。</p>
+<h3>手机上怎么插旗？</h3>
+<p>点页面上的「插旗模式」按钮切换，或者长按格子插旗；电脑上用鼠标右键插旗。</p>
+<h3>第一下会踩到雷吗？</h3>
+<p>不会。雷在第一次点击之后才布置，并且避开你点的格子和它周围一圈，第一下永远安全。</p>
+</section>
+<section class="related">
+<h2>站内游戏与工具</h2>
+<a href="https://821918.xyz/games/2048/">2048 小游戏</a>
+<a href="https://821918.xyz/tools/json/">JSON 格式化</a>
+<a href="https://821918.xyz/tools/uuid/">UUID 生成器</a>
+</section>
+</div>
+<footer>开发者工具箱 · 免费在线工具与小游戏</footer>
+<script>
+(function(){
+"use strict";
+var LEVELS={easy:{rows:9,cols:9,mines:10},medium:{rows:16,cols:16,mines:40},hard:{rows:16,cols:30,mines:99}};
+var level="easy",rows,cols,mineCount,cells,started,over,flagMode=false,flags,timerId=null,seconds,revealed;
+var boardEl=document.getElementById("board"),minesEl=document.getElementById("minesLeft"),
+timerEl=document.getElementById("timer"),bestEl=document.getElementById("best"),
+overlay=document.getElementById("overlay"),oTitle=document.getElementById("overlayTitle"),
+oSub=document.getElementById("overlaySub"),flagBtn=document.getElementById("flagBtn");
+
+function idx(r,c){return r*cols+c;}
+function neighbors(r,c){var out=[];for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){
+if(!dr&&!dc)continue;var nr=r+dr,nc=c+dc;
+if(nr>=0&&nr<rows&&nc>=0&&nc<cols)out.push([nr,nc]);}return out;}
+function bestKey(){return "minesweeper-best-"+level;}
+function showBest(){var b=localStorage.getItem(bestKey());bestEl.textContent=b?b:"-";}
+
+function newGame(){
+var cfg=LEVELS[level];rows=cfg.rows;cols=cfg.cols;mineCount=cfg.mines;
+cells=[];started=false;over=false;flags=0;revealed=0;seconds=0;
+clearInterval(timerId);timerId=null;timerEl.textContent="0";
+minesEl.textContent=mineCount;overlay.classList.remove("show");showBest();
+boardEl.style.gridTemplateColumns="repeat("+cols+",1fr)";
+boardEl.innerHTML="";
+for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+var cell={mine:false,open:false,flag:false,num:0};
+cells.push(cell);
+var btn=document.createElement("button");
+btn.type="button";btn.className="cell";btn.dataset.r=r;btn.dataset.c=c;
+btn.setAttribute("aria-label","第"+(r+1)+"行第"+(c+1)+"列");
+boardEl.appendChild(btn);
+}
+}
+function placeMines(safeR,safeC){
+var banned={};banned[idx(safeR,safeC)]=1;
+neighbors(safeR,safeC).forEach(function(p){banned[idx(p[0],p[1])]=1;});
+var pool=[];
+for(var i=0;i<cells.length;i++)if(!banned[i])pool.push(i);
+for(var k=0;k<mineCount;k++){
+var j=k+Math.floor(Math.random()*(pool.length-k));
+var t=pool[k];pool[k]=pool[j];pool[j]=t;
+cells[pool[k]].mine=true;
+}
+for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+if(cells[idx(r,c)].mine)continue;
+var n=0;neighbors(r,c).forEach(function(p){if(cells[idx(p[0],p[1])].mine)n++;});
+cells[idx(r,c)].num=n;
+}
+}
+function renderCell(r,c){
+var cell=cells[idx(r,c)],btn=boardEl.children[idx(r,c)];
+btn.className="cell";btn.textContent="";
+if(cell.open){
+btn.classList.add("open");
+if(cell.mine){btn.classList.add("mine");btn.textContent="💣";}
+else if(cell.num>0){btn.classList.add("n"+cell.num);btn.textContent=cell.num;}
+}else if(cell.flag){btn.classList.add("flag");btn.textContent="🚩";}
+}
+function reveal(r,c){
+var stack=[[r,c]];
+while(stack.length){
+var p=stack.pop(),cell=cells[idx(p[0],p[1])];
+if(cell.open||cell.flag)continue;
+cell.open=true;revealed++;renderCell(p[0],p[1]);
+if(cell.num===0&&!cell.mine){
+neighbors(p[0],p[1]).forEach(function(q){
+if(!cells[idx(q[0],q[1])].open)stack.push(q);});
+}
+}
+}
+function endGame(win){
+over=true;clearInterval(timerId);
+if(win){
+for(var i=0;i<cells.length;i++)if(cells[i].mine&&!cells[i].flag){
+cells[i].flag=true;renderCell(Math.floor(i/cols),i%cols);}
+flags=mineCount;minesEl.textContent="0";
+var prev=localStorage.getItem(bestKey());
+if(!prev||seconds<Number(prev))localStorage.setItem(bestKey(),String(seconds));
+showBest();
+oTitle.textContent="🎉 你赢了！";
+oSub.textContent="用时 "+seconds+" 秒，雷全部排完。";
+}else{
+for(var j=0;j<cells.length;j++)if(cells[j].mine){
+cells[j].open=true;renderCell(Math.floor(j/cols),j%cols);}
+oTitle.textContent="💥 踩到雷了";
+oSub.textContent="坚持了 "+seconds+" 秒，再来一局试试。";
+}
+overlay.classList.add("show");
+}
+function startTimer(){
+timerId=setInterval(function(){seconds++;timerEl.textContent=seconds;},1000);
+}
+function clickCell(r,c){
+if(over)return;
+var cell=cells[idx(r,c)];
+if(flagMode){toggleFlag(r,c);return;}
+if(cell.open||cell.flag)return;
+if(!started){started=true;placeMines(r,c);startTimer();}
+if(cell.mine){cell.open=true;renderCell(r,c);endGame(false);return;}
+reveal(r,c);
+if(revealed===rows*cols-mineCount)endGame(true);
+}
+function toggleFlag(r,c){
+if(over)return;
+var cell=cells[idx(r,c)];
+if(cell.open)return;
+cell.flag=!cell.flag;flags+=cell.flag?1:-1;
+minesEl.textContent=mineCount-flags;renderCell(r,c);
+}
+var pressTimer=null,longPressed=false;
+boardEl.addEventListener("click",function(e){
+var btn=e.target.closest(".cell");if(!btn)return;
+if(longPressed){longPressed=false;return;}
+clickCell(Number(btn.dataset.r),Number(btn.dataset.c));
+});
+boardEl.addEventListener("contextmenu",function(e){
+e.preventDefault();
+var btn=e.target.closest(".cell");if(!btn)return;
+toggleFlag(Number(btn.dataset.r),Number(btn.dataset.c));
+});
+boardEl.addEventListener("pointerdown",function(e){
+var btn=e.target.closest(".cell");if(!btn||e.pointerType==="mouse")return;
+longPressed=false;
+pressTimer=setTimeout(function(){
+longPressed=true;
+toggleFlag(Number(btn.dataset.r),Number(btn.dataset.c));
+},450);
+});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+boardEl.addEventListener(ev,function(){clearTimeout(pressTimer);});
+});
+flagBtn.addEventListener("click",function(){
+flagMode=!flagMode;flagBtn.classList.toggle("on",flagMode);
+});
+document.getElementById("newBtn").addEventListener("click",newGame);
+document.getElementById("againBtn").addEventListener("click",newGame);
+document.getElementById("levels").addEventListener("click",function(e){
+var btn=e.target.closest("button[data-level]");if(!btn)return;
+level=btn.dataset.level;
+Array.prototype.forEach.call(this.children,function(b){
+b.classList.toggle("on",b===btn);});
+newGame();
+});
+newGame();
+})();
+</script>
+</body>
+</html>
