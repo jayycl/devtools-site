@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随机密码生成器在线 - 免费生成高强度随机密码</title>
+<meta name="description" content="免费在线随机密码生成器：自定义长度和字符类型，在浏览器本地生成高强度随机密码，不上传、不记录。">
+<meta name="keywords" content="随机密码生成,密码生成器,强密码生成,随机密码在线">
+<link rel="canonical" href="https://821918.xyz/tools/password/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "随机密码生成", "url": "https://821918.xyz/tools/password/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线随机密码生成器：自定义长度和字符类型，在浏览器本地生成高强度随机密码，不上传、不记录。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "随机密码生成", "item": "https://821918.xyz/tools/password/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "随机密码多少位才安全？", "acceptedAnswer": {"@type": "Answer", "text": "建议至少 16 位，重要账号用 20 位以上，长度越长、字符种类越多越难破解。"}}, {"@type": "Question", "name": "生成的密码会保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会，密码只在浏览器本地生成，不上传、不记录，关掉页面就找不回来，请立刻保存到密码管理器。"}}, {"@type": "Question", "name": "每个网站都要用不同密码吗？", "acceptedAnswer": {"@type": "Answer", "text": "最好是这样，一个网站泄露不会连累其他账号，这是用随机密码生成器的主要意义。"}}, {"@type": "Question", "name": "密码里要不要加符号？", "acceptedAnswer": {"@type": "Answer", "text": "建议加上，大小写字母加数字加符号的组合强度最高，四个类型全勾上最好。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; 随机密码生成</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button class="active">随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-password">
+<h1>随机密码生成</h1>
+<p class="desc">在浏览器本地生成随机密码，不会上传或记录。</p>
+<label for="pwLen">密码长度：<span id="pwLenVal">16</span></label>
+<input type="number" id="pwLen" min="4" max="64" value="16" oninput="document.getElementById('pwLenVal').textContent=this.value">
+<div class="row">
+<label class="checkbox"><input type="checkbox" id="pwUpper" checked> 大写字母</label>
+<label class="checkbox"><input type="checkbox" id="pwLower" checked> 小写字母</label>
+<label class="checkbox"><input type="checkbox" id="pwDigit" checked> 数字</label>
+<label class="checkbox"><input type="checkbox" id="pwSymbol" checked> 符号</label>
+</div>
+<div class="row"><button class="btn" onclick="genPassword()">生成密码</button>
+<button class="btn secondary" onclick="copyText('pwOutput')">复制密码</button></div>
+<label>结果</label>
+<div class="output" id="pwOutput">点击“生成密码”后显示。</div>
+<div class="msg" id="pwMsg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>很多人的密码是生日加名字，撞库一下就破了；自己想的“复杂密码”又难记还容易重复用。一个好的随机密码应该又长又随机、大小写字母加数字符号都有。这个工具按你的要求现场生成随机密码，每个网站用一个不同的，密码泄露一个也不会连累其他账号。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，拖动或输入密码长度，建议至少 16 位，重要账号可以用 20 位以上；第二步，勾选要包含的字符类型，大写字母、小写字母、数字、符号全勾上强度最高；第三步，点「生成密码」，再点「复制密码」粘到注册或改密页面。每次点生成都会得到一个全新的密码。</p>
+<h3>常见注意点</h3>
+<p>密码是在你的浏览器本地用系统随机数生成的，不会上传、不会记录，关掉页面就找不回来，所以生成后请立刻保存到密码管理器里，不要只记在脑子里。不要在多个网站用同一个密码，也不要把密码发给任何人，包括自称客服的人。这个工具不联网保存，安全性取决于你自己的保管方式。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>随机密码多少位才安全？</h3>
+<p>建议至少 16 位，重要账号用 20 位以上，长度越长、字符种类越多越难破解。</p>
+<h3>生成的密码会保存吗？</h3>
+<p>不会，密码只在浏览器本地生成，不上传、不记录，关掉页面就找不回来，请立刻保存到密码管理器。</p>
+<h3>每个网站都要用不同密码吗？</h3>
+<p>最好是这样，一个网站泄露不会连累其他账号，这是用随机密码生成器的主要意义。</p>
+<h3>密码里要不要加符号？</h3>
+<p>建议加上，大小写字母加数字加符号的组合强度最高，四个类型全勾上最好。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/sha256/">SHA-256 计算</a><a href="https://821918.xyz/tools/qrcode/">二维码生成</a><a href="https://821918.xyz/tools/color/">颜色转换</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// 密码
+function genPassword(){
+  var len=parseInt(document.getElementById('pwLen').value,10)||16;
+  len=Math.max(4,Math.min(64,len));
+  var chars='';
+  if(document.getElementById('pwUpper').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(document.getElementById('pwLower').checked)chars+='abcdefghijklmnopqrstuvwxyz';
+  if(document.getElementById('pwDigit').checked)chars+='0123456789';
+  if(document.getElementById('pwSymbol').checked)chars+='!@#$%^&*()-_=+[]{};:,.<>?';
+  if(!chars){setMsg('pwMsg','请至少勾选一种字符类型');return;}
+  var out='',arr=new Uint32Array(len);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(arr);else for(var i=0;i<len;i++)arr[i]=Math.floor(Math.random()*4294967296);
+  for(var j=0;j<len;j++)out+=chars[arr[j]%chars.length];
+  document.getElementById('pwOutput').textContent=out;
+  setMsg('pwMsg','已生成（仅在本地生成，不会上传）',true);
+}
+</script>
+</body>
+</html>
