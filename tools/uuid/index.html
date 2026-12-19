@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UUID 生成器在线 - 免费批量生成 UUID v4</title>
+<meta name="description" content="免费在线 UUID 生成器：一键批量生成 UUID v4，支持大写、无连字符格式，全部在浏览器本地生成，不上传数据。">
+<meta name="keywords" content="UUID生成器,UUID在线生成,UUID v4,GUID生成器,随机UUID">
+<link rel="canonical" href="https://821918.xyz/tools/uuid/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "UUID 生成器", "url": "https://821918.xyz/tools/uuid/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线 UUID 生成器：一键批量生成 UUID v4，支持大写、无连字符格式，全部在浏览器本地生成，不上传数据。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "UUID 生成器", "item": "https://821918.xyz/tools/uuid/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "UUID 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "UUID 是通用唯一标识符，一串 36 个字符的编号，用来给数据、文件或请求一个几乎不会重复的身份。"}}, {"@type": "Question", "name": "生成的 UUID 会重复吗？", "acceptedAnswer": {"@type": "Answer", "text": "UUID v4 靠随机数生成，重复概率极低，日常开发和业务编号可以直接用。"}}, {"@type": "Question", "name": "UUID 和 GUID 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "本质是同一种东西，GUID 是微软的叫法，格式和用途与 UUID 基本一致。"}}, {"@type": "Question", "name": "生成结果会上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会，UUID 在你的浏览器本地用加密随机数生成，不上传、不记录。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; UUID 生成器</nav>
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button>颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a><a href="https://821918.xyz/tools/uuid/"><button class="active">UUID 生成器</button></a></nav>
+<section class="tool active" id="tool-uuid">
+<h1>UUID 生成器</h1>
+<p class="desc">一键批量生成 UUID v4，常用于数据库主键、接口请求 ID、测试数据。全部在浏览器本地生成，不上传数据。</p>
+<label for="uuidCount">生成数量（1–100）</label>
+<input type="number" id="uuidCount" value="5" min="1" max="100">
+<div class="row">
+<label class="checkbox"><input type="checkbox" id="uuidUpper"> 大写</label>
+<label class="checkbox"><input type="checkbox" id="uuidNoDash"> 去掉连字符</label>
+</div>
+<div class="row"><button class="btn" onclick="genUuid()">生成 UUID</button>
+<button class="btn secondary" onclick="copyText('uuidOutput')">复制全部</button></div>
+<label>结果</label>
+<div class="output" id="uuidOutput">点「生成 UUID」后结果会显示在这里。</div>
+<div class="msg" id="uuidMsg"></div>
+</section>
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>开发时经常需要一个不会重复的编号：数据库主键、订单号、接口的请求 ID、测试数据的主键。UUID 就是干这个的——一串 36 个字符，随机生成，几乎不可能撞车。这个工具打开就能批量生成，不用写代码、不用装软件。</p>
+<h3>怎么用（三步）</h3>
+<p>第一步，填要生成的数量（最多 100 个）；第二步，按需要勾选大写或去掉连字符，点「生成 UUID」；第三步，点「复制全部」粘贴到你的代码或数据库里。每次点击都会生成一批全新的。</p>
+<h3>常见注意点</h3>
+<p>这里生成的是 UUID v4，靠浏览器加密随机数生成，适合做唯一标识，但不要拿它当密码或令牌用——它不是为保密设计的。去掉连字符后是 32 位十六进制字符串，有些系统（如部分数据库的 UUID 类型）要求带连字符的标准格式，粘贴前确认对方接受哪种。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>UUID 是什么？</h3>
+<p>UUID 是通用唯一标识符，一串 36 个字符的编号，用来给数据、文件或请求一个几乎不会重复的身份。</p>
+<h3>生成的 UUID 会重复吗？</h3>
+<p>UUID v4 靠随机数生成，重复概率极低，日常开发和业务编号可以直接用。</p>
+<h3>UUID 和 GUID 有什么区别？</h3>
+<p>本质是同一种东西，GUID 是微软的叫法，格式和用途与 UUID 基本一致。</p>
+<h3>生成结果会上传吗？</h3>
+<p>不会，UUID 在你的浏览器本地用加密随机数生成，不上传、不记录。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/password/">随机密码生成</a><a href="https://821918.xyz/tools/sha256/">SHA-256 计算</a><a href="https://821918.xyz/tools/timestamp/">时间戳转换</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+<script>
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('点「生成')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+function uuidV4(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(b);
+  else for(var i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);
+  b[6]=(b[6]&0x0f)|0x40;
+  b[8]=(b[8]&0x3f)|0x80;
+  var h=Array.from(b).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function genUuid(){
+  var n=parseInt(document.getElementById('uuidCount').value,10);
+  if(isNaN(n)||n<1)n=1;
+  if(n>100)n=100;
+  document.getElementById('uuidCount').value=n;
+  var upper=document.getElementById('uuidUpper').checked;
+  var noDash=document.getElementById('uuidNoDash').checked;
+  var out=[];
+  for(var i=0;i<n;i++){var u=uuidV4();if(noDash)u=u.replace(/-/g,'');if(upper)u=u.toUpperCase();out.push(u);}
+  document.getElementById('uuidOutput').textContent=out.join('\n');
+  setMsg('uuidMsg','已生成 '+n+' 个 UUID',true);
+}
+genUuid();
+</script>
+</body>
+</html>
