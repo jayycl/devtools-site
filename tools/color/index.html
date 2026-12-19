@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>颜色转换工具在线 - HEX 与 RGB 颜色互转</title>
+<meta name="description" content="免费在线颜色转换工具：十六进制 HEX 颜色与 RGB 颜色互转，实时预览颜色效果，适合前端开发和设计使用。">
+<meta name="keywords" content="颜色转换,HEX转RGB,RGB转HEX,颜色代码转换,取色">
+<link rel="canonical" href="https://821918.xyz/tools/color/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "颜色 HEX / RGB 互转", "url": "https://821918.xyz/tools/color/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线颜色转换工具：十六进制 HEX 颜色与 RGB 颜色互转，实时预览颜色效果，适合前端开发和设计使用。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "颜色转换", "item": "https://821918.xyz/tools/color/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HEX 和 RGB 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "HEX 是十六进制写法如 #2563eb，RGB 是红绿蓝三通道写法如 37, 99, 235，两者表示同一个颜色。"}}, {"@type": "Question", "name": "3 位 HEX 简写支持吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持，例如 #fff 等于 #ffffff，工具会自动展开换算。"}}, {"@type": "Question", "name": "RGB 数字范围是多少？", "acceptedAnswer": {"@type": "Answer", "text": "每个通道 0 到 255，超出范围会提示格式无效。"}}, {"@type": "Question", "name": "预览颜色和实际有差别吗？", "acceptedAnswer": {"@type": "Answer", "text": "可能略有差别，受屏幕和浏览器影响，正式使用前建议在目标设备上确认。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tabs button{border:1px solid #d1d5db;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+.tool{display:none;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.tool.active{display:block}
+.tool h2{margin:0 0 6px;font-size:20px}
+.tool p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+textarea,input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+textarea{min-height:140px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{background:#2563eb;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.output{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:48px}
+.msg{margin-top:10px;font-size:14px}
+.msg.error{color:#dc2626}
+.msg.ok{color:#059669}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+.swatch{width:64px;height:64px;border:1px solid #d1d5db;border-radius:8px;display:inline-block;vertical-align:middle}
+.checkbox{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-weight:400}
+#qrCanvas{max-width:100%}
+
+.tool h1{margin:0 0 6px;font-size:20px}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2{margin:0 0 10px;font-size:18px}
+.guide h3{margin:16px 0 6px;font-size:15px}
+.guide p{margin:0 0 10px;color:#374151;font-size:14px}
+.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.faq h2{margin:0 0 10px;font-size:18px}
+.faq h3{margin:14px 0 4px;font-size:15px}
+.faq p{margin:0 0 8px;color:#374151;font-size:14px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;text-decoration:none;color:#1f2937;display:block}
+.card:hover{border-color:#2563eb}
+.card h2{margin:0 0 6px;font-size:17px;color:#111827}
+.card p{margin:0;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具，数据只在你的浏览器里处理，不上传服务器。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; 颜色转换</nav>
+<!-- Google AdSense 广告位（顶部横幅）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-top">广告位（顶部横幅）</div>
+<nav class="tabs" aria-label="全部工具"><a href="https://821918.xyz/tools/json/"><button>JSON 格式化</button></a><a href="https://821918.xyz/tools/timestamp/"><button>时间戳转换</button></a><a href="https://821918.xyz/tools/base64/"><button>Base64 编解码</button></a><a href="https://821918.xyz/tools/url/"><button>URL 编解码</button></a><a href="https://821918.xyz/tools/qrcode/"><button>二维码生成</button></a><a href="https://821918.xyz/tools/regex/"><button>正则表达式测试</button></a><a href="https://821918.xyz/tools/password/"><button>随机密码生成</button></a><a href="https://821918.xyz/tools/color/"><button class="active">颜色转换</button></a><a href="https://821918.xyz/tools/sha256/"><button>SHA-256 计算</button></a></nav>
+<section class="tool active" id="tool-color">
+<h1>颜色 HEX / RGB 互转</h1>
+<p class="desc">在十六进制颜色和 RGB 颜色之间转换，并实时预览。</p>
+<label for="hexInput">HEX 颜色（例如 #2563eb）</label>
+<input type="text" id="hexInput" placeholder="#2563eb">
+<div class="row"><button class="btn" onclick="hexToRgb()">HEX 转 RGB</button></div>
+<label for="rgbInput">RGB 颜色（例如 37, 99, 235）</label>
+<input type="text" id="rgbInput" placeholder="37, 99, 235">
+<div class="row"><button class="btn" onclick="rgbToHex()">RGB 转 HEX</button></div>
+<label>结果</label>
+<div class="output" id="colorOutput">结果会显示在这里。</div>
+<p><span class="swatch" id="colorSwatch" style="background:#2563eb"></span> <span id="colorPreviewText">预览：#2563eb</span></p>
+<div class="msg" id="colorMsg"></div>
+</section>
+<!-- Google AdSense 广告位（内容中）：请把 AdSense 广告代码粘贴到下面这个 div 里面 -->
+<div class="ad" id="ads-inline">广告位（内容中）</div>
+<section class="guide">
+<h2>使用说明</h2>
+<h3>这个工具解决什么问题</h3>
+<p>写前端、做设计时，颜色有两种写法：十六进制的 #2563eb 和 RGB 的 37, 99, 235，其实是同一个颜色，但不同地方要求不同写法，手工换算容易算错。这个工具一键互转，还能实时预览颜色长什么样，调主题色、改按钮颜色时直接复制结果就能用。</p>
+<h3>怎么用（三步）</h3>
+<p>HEX 转 RGB：在第一个输入框填 #2563eb 这样的颜色，点「HEX 转 RGB」，就能得到 RGB(37, 99, 235)；RGB 转 HEX：在第二个输入框填 37, 99, 235，点「RGB 转 HEX」，得到 #2563EB；转换后下方色块会实时显示这个颜色，确认无误再复制使用。</p>
+<h3>常见注意点</h3>
+<p>HEX 颜色是 6 位十六进制，也可以写 3 位简写，例如 #fff 等于 #ffffff，工具支持两种写法。RGB 三个数字都要在 0 到 255 之间，超出范围会提示格式无效。页面里显示的颜色受屏幕和浏览器影响，打印或在不同设备上看可能略有差别，正式使用前最好在目标设备上确认一遍。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>HEX 和 RGB 是什么意思？</h3>
+<p>HEX 是十六进制写法如 #2563eb，RGB 是红绿蓝三通道写法如 37, 99, 235，两者表示同一个颜色。</p>
+<h3>3 位 HEX 简写支持吗？</h3>
+<p>支持，例如 #fff 等于 #ffffff，工具会自动展开换算。</p>
+<h3>RGB 数字范围是多少？</h3>
+<p>每个通道 0 到 255，超出范围会提示格式无效。</p>
+<h3>预览颜色和实际有差别吗？</h3>
+<p>可能略有差别，受屏幕和浏览器影响，正式使用前建议在目标设备上确认。</p>
+</section>
+<section class="related">
+<h2>相关工具</h2>
+<a href="https://821918.xyz/tools/qrcode/">二维码生成</a><a href="https://821918.xyz/tools/password/">随机密码生成</a><a href="https://821918.xyz/tools/sha256/">SHA-256 计算</a>
+</section>
+<p style="color:#6b7280;font-size:13px">本站所有工具均在浏览器本地运行，输入内容不会上传到服务器。适合日常开发、调试和学习使用。</p>
+</div>
+<footer>开发者工具箱 · 免费在线工具 · 数据本地处理，不上传服务器</footer>
+
+<script>
+
+function setMsg(id,txt,ok){var e=document.getElementById(id);e.textContent=txt||'';e.className='msg '+(ok?'ok':'error');}
+function copyText(id){
+  var t=document.getElementById(id).textContent;
+  if(!t||t.indexOf('结果会显示')===0){alert('没有可复制的内容');return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('已复制');},function(){fallbackCopy(t);});}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('已复制');}catch(e){alert('复制失败，请手动复制');}document.body.removeChild(ta);}
+// 颜色
+function hexToRgb(){
+  var v=document.getElementById('hexInput').value.trim();
+  var m=/^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.exec(v);
+  if(!m){setMsg('colorMsg','HEX 格式无效，例如 #2563eb');return;}
+  var h=m[1];if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');
+  var r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+  document.getElementById('colorOutput').textContent='RGB('+r+', '+g+', '+b+')';
+  document.getElementById('rgbInput').value=r+', '+g+', '+b;
+  showColor('#'+h.toLowerCase());
+  setMsg('colorMsg','转换成功',true);
+}
+function rgbToHex(){
+  var v=document.getElementById('rgbInput').value.trim();
+  var parts=v.split(',').map(function(s){return parseInt(s.trim(),10);});
+  if(parts.length!==3||parts.some(function(n){return isNaN(n)||n<0||n>255;})){setMsg('colorMsg','RGB 格式无效，例如 37, 99, 235');return;}
+  var hex='#'+parts.map(function(n){return n.toString(16).padStart(2,'0');}).join('');
+  document.getElementById('colorOutput').textContent=hex.toUpperCase();
+  document.getElementById('hexInput').value=hex;
+  showColor(hex);
+  setMsg('colorMsg','转换成功',true);
+}
+function showColor(hex){document.getElementById('colorSwatch').style.background=hex;document.getElementById('colorPreviewText').textContent='预览：'+hex;}
+</script>
+</body>
+</html>
