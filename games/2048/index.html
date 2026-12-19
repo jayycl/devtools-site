@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048 小游戏在线玩 - 免费网页版 2048</title>
+<meta name="description" content="免费在线玩 2048 小游戏：滑动或方向键合并相同数字，冲刺 2048。手机电脑打开就能玩，无需下载，最高分自动保存。">
+<meta name="keywords" content="2048,2048小游戏,2048在线玩,网页版2048,益智小游戏">
+<link rel="canonical" href="https://821918.xyz/games/2048/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "2048 小游戏", "url": "https://821918.xyz/games/2048/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "description": "免费在线玩 2048 小游戏：滑动或方向键合并相同数字，冲刺 2048。手机电脑打开就能玩，无需下载。"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://821918.xyz/"}, {"@type": "ListItem", "position": 2, "name": "2048 小游戏", "item": "https://821918.xyz/games/2048/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2048 怎么玩？", "acceptedAnswer": {"@type": "Answer", "text": "用手指滑动或键盘方向键移动所有方块，两个相同数字碰到一起会合并成两倍。目标是拼出 2048，格子填满且无法合并时游戏结束。"}}, {"@type": "Question", "name": "2048 有什么技巧？", "acceptedAnswer": {"@type": "Answer", "text": "把最大的数字固定在一个角落，沿着两条边从大到小排好顺序，尽量只用三个方向移动，避免把大数字挪出角落。"}}, {"@type": "Question", "name": "最高分会保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，最高分保存在你的浏览器本地，下次打开还在；清除浏览器数据后会重置。"}}]}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2937;line-height:1.6}
+header{background:#111827;color:#fff;padding:28px 16px 20px;text-align:center}
+header p{margin:8px 0 0;color:#d1d5db;font-size:14px}
+.container{max-width:640px;margin:0 auto;padding:16px}
+.ad{border:1px dashed #cbd5e1;background:#fff;color:#94a3b8;text-align:center;padding:18px 10px;margin:16px 0;border-radius:8px;font-size:13px}
+.breadcrumb{font-size:13px;color:#6b7280;margin:8px 0}
+.breadcrumb a{color:#2563eb;text-decoration:none}
+.game{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.game h1{margin:0 0 6px;font-size:22px}
+.game p.desc{margin:0 0 14px;color:#6b7280;font-size:14px}
+.scorebar{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
+.scorebox{flex:1;background:#111827;color:#fff;border-radius:8px;text-align:center;padding:8px 4px}
+.scorebox .label{font-size:12px;color:#9ca3af}
+.scorebox .value{font-size:22px;font-weight:700;line-height:1.2}
+button.btn{background:#2563eb;color:#fff;border:0;padding:0 18px;border-radius:8px;cursor:pointer;font-size:15px}
+button.btn.secondary{background:#e5e7eb;color:#111827}
+button.btn:hover{opacity:.92}
+.boardwrap{position:relative;max-width:480px;margin:0 auto}
+.board{background:#bbada0;border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cell{aspect-ratio:1;border-radius:6px;background:rgba(238,228,218,.35);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(20px,7vw,36px);color:#776e65}
+.cell.v2{background:#eee4da}.cell.v4{background:#ede0c8}
+.cell.v8{background:#f2b179;color:#f9f6f2}.cell.v16{background:#f59563;color:#f9f6f2}
+.cell.v32{background:#f67c5f;color:#f9f6f2}.cell.v64{background:#f65e3b;color:#f9f6f2}
+.cell.v128{background:#edcf72;color:#f9f6f2;font-size:clamp(18px,6vw,30px)}
+.cell.v256{background:#edcc61;color:#f9f6f2;font-size:clamp(18px,6vw,30px)}
+.cell.v512{background:#edc850;color:#f9f6f2;font-size:clamp(18px,6vw,30px)}
+.cell.v1024{background:#edc53f;color:#f9f6f2;font-size:clamp(15px,5vw,24px)}
+.cell.v2048{background:#edc22e;color:#f9f6f2;font-size:clamp(15px,5vw,24px)}
+.cell.big{background:#3c3a32;color:#f9f6f2;font-size:clamp(15px,5vw,24px)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cell.pop{animation:pop .16s ease}
+.overlay{position:absolute;inset:0;background:rgba(238,228,218,.78);border-radius:10px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
+.overlay.show{display:flex}
+.overlay .title{font-size:30px;font-weight:800;color:#776e65}
+.overlay .sub{font-size:15px;color:#776e65}
+.overlay .row{display:flex;gap:10px}
+.overlay button{padding:10px 20px}
+.hint{text-align:center;color:#6b7280;font-size:13px;margin:12px 0 0}
+.guide,.faq{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px}
+.guide h2,.faq h2{margin:0 0 10px;font-size:18px}
+.guide h3,.faq h3{margin:16px 0 6px;font-size:15px}
+.guide p,.faq p{margin:0 0 10px;color:#374151;font-size:14px}
+.related{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.related h2{margin:0 0 8px;font-size:16px}
+.related a{color:#2563eb;text-decoration:none;margin-right:16px;font-size:14px}
+footer{color:#6b7280;font-size:13px;text-align:center;padding:20px 16px 32px}
+</style>
+</head>
+<body>
+<header>
+<div style="margin:0;font-size:26px;font-weight:700"><a href="https://821918.xyz/" style="color:#fff;text-decoration:none">开发者工具箱</a></div>
+<p>免费在线工具与小游戏，打开就能用，不用下载。</p>
+</header>
+<div class="container">
+<nav class="breadcrumb" aria-label="面包屑导航"><a href="https://821918.xyz/">首页</a> &gt; 2048 小游戏</nav>
+<div class="ad">广告位（顶部横幅）</div>
+<section class="game">
+<h1>2048 小游戏</h1>
+<p class="desc">滑动或用方向键移动方块，相同数字合并翻倍，拼出 2048 就赢了。最高分自动保存在本机。</p>
+<div class="scorebar">
+<div class="scorebox"><div class="label">分数</div><div class="value" id="score">0</div></div>
+<div class="scorebox"><div class="label">最高分</div><div class="value" id="best">0</div></div>
+<button class="btn secondary" id="undoBtn" type="button">撤销</button>
+<button class="btn" id="newBtn" type="button">新游戏</button>
+</div>
+<div class="boardwrap">
+<div class="board" id="board" aria-label="2048 游戏棋盘"></div>
+<div class="overlay" id="overlay">
+<div class="title" id="overlayTitle"></div>
+<div class="sub" id="overlaySub"></div>
+<div class="row">
+<button class="btn" id="againBtn" type="button">再来一局</button>
+<button class="btn secondary" id="continueBtn" type="button" style="display:none">继续冲刺</button>
+</div>
+</div>
+</div>
+<p class="hint">手机上在棋盘上滑动，电脑上用方向键或 WASD。</p>
+</section>
+<div class="ad">广告位（内容中）</div>
+<section class="guide">
+<h2>玩法说明</h2>
+<h3>规则</h3>
+<p>棋盘是 4×4 共 16 个格子。每移动一次，所有方块会朝那个方向滑到底，两个相同数字相撞会合并成两倍，并随机在空格生成一个 2 或 4。拼出 2048 获胜；格子填满且没有任何相邻相同数字时，游戏结束。</p>
+<h3>高分技巧</h3>
+<p>把最大的数字固定在一个角落不动，沿着相邻两条边把数字从大到小排成梯队。移动时尽量只用三个方向，避免把大数字从角落里挪出来。空格越多越安全，不要为了合并小数字把阵型打乱。</p>
+</section>
+<section class="faq">
+<h2>常见问题</h2>
+<h3>2048 怎么玩？</h3>
+<p>用手指滑动或键盘方向键移动所有方块，两个相同数字碰到一起会合并成两倍。目标是拼出 2048，格子填满且无法合并时游戏结束。</p>
+<h3>最高分会保存吗？</h3>
+<p>会，最高分保存在你的浏览器本地，下次打开还在；清除浏览器数据后会重置。</p>
+<h3>拼出 2048 后还能继续吗？</h3>
+<p>可以，胜利后点「继续冲刺」，能接着拼 4096、8192，分数继续累计。</p>
+</section>
+<section class="related">
+<h2>站内工具</h2>
+<a href="https://821918.xyz/tools/json/">JSON 格式化</a>
+<a href="https://821918.xyz/tools/password/">随机密码生成</a>
+<a href="https://821918.xyz/tools/uuid/">UUID 生成器</a>
+<a href="https://821918.xyz/tools/qrcode/">二维码生成</a>
+</section>
+</div>
+<footer>本站所有工具与游戏均在浏览器本地运行，数据不会上传到服务器。</footer>
+<script>
+// === 2048 core logic (pure functions) ===
+function emptyGrid(){return [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];}
+function cloneGrid(g){return g.map(function(r){return r.slice();});}
+function slideRow(row){
+  var nums=row.filter(function(v){return v!==0;});
+  var out=[],gained=0;
+  for(var i=0;i<nums.length;i++){
+    if(i+1<nums.length&&nums[i]===nums[i+1]){var v=nums[i]*2;out.push(v);gained+=v;i++;}
+    else out.push(nums[i]);
+  }
+  while(out.length<4)out.push(0);
+  return {row:out,gained:gained};
+}
+function moveGrid(grid,dir){
+  // dir: 0=left 1=right 2=up 3=down
+  var g=cloneGrid(grid),gained=0,i,j,res;
+  function applyLine(get,set){
+    var line=[get(0),get(1),get(2),get(3)];
+    res=slideRow(line);gained+=res.gained;
+    for(var k=0;k<4;k++)set(k,res.row[k]);
+  }
+  for(i=0;i<4;i++){
+    (function(i){
+      if(dir===0)applyLine(function(k){return g[i][k];},function(k,v){g[i][k]=v;});
+      else if(dir===1)applyLine(function(k){return g[i][3-k];},function(k,v){g[i][3-k]=v;});
+      else if(dir===2)applyLine(function(k){return g[k][i];},function(k,v){g[k][i]=v;});
+      else applyLine(function(k){return g[3-k][i];},function(k,v){g[3-k][i]=v;});
+    })(i);
+  }
+  var moved=JSON.stringify(g)!==JSON.stringify(grid);
+  return {grid:g,gained:gained,moved:moved};
+}
+function emptyCells(grid){
+  var cells=[];
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++)if(grid[i][j]===0)cells.push([i,j]);
+  return cells;
+}
+function addRandom(grid){
+  var cells=emptyCells(grid);
+  if(!cells.length)return null;
+  var c=cells[Math.floor(Math.random()*cells.length)];
+  grid[c[0]][c[1]]=Math.random()<0.9?2:4;
+  return c;
+}
+function hasMoves(grid){
+  if(emptyCells(grid).length)return true;
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++){
+    if(j<3&&grid[i][j]===grid[i][j+1])return true;
+    if(i<3&&grid[i][j]===grid[i+1][j])return true;
+  }
+  return false;
+}
+function maxTile(grid){
+  var m=0;
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++)if(grid[i][j]>m)m=grid[i][j];
+  return m;
+}
+// === end core logic ===
+
+(function(){
+  var boardEl=document.getElementById('board');
+  var scoreEl=document.getElementById('score');
+  var bestEl=document.getElementById('best');
+  var overlay=document.getElementById('overlay');
+  var overlayTitle=document.getElementById('overlayTitle');
+  var overlaySub=document.getElementById('overlaySub');
+  var continueBtn=document.getElementById('continueBtn');
+  var grid,score,best=0,history=[],won=false,keepPlaying=false,over=false;
+  try{best=parseInt(localStorage.getItem('g2048-best')||'0',10)||0;}catch(e){}
+  bestEl.textContent=best;
+
+  function render(popCell){
+    boardEl.innerHTML='';
+    for(var i=0;i<4;i++)for(var j=0;j<4;j++){
+      var v=grid[i][j],d=document.createElement('div');
+      d.className='cell'+(v?' '+(v<=2048?'v'+v:'big'):'');
+      if(popCell&&popCell[0]===i&&popCell[1]===j)d.className+=' pop';
+      d.textContent=v||'';
+      boardEl.appendChild(d);
+    }
+    scoreEl.textContent=score;
+    if(score>best){best=score;bestEl.textContent=best;
+      try{localStorage.setItem('g2048-best',String(best));}catch(e){}}
+  }
+  function newGame(){
+    grid=emptyGrid();score=0;history=[];won=false;keepPlaying=false;over=false;
+    addRandom(grid);addRandom(grid);
+    overlay.className='overlay';
+    render(null);
+  }
+  function showOverlay(title,sub,canContinue){
+    overlayTitle.textContent=title;
+    overlaySub.textContent=sub;
+    continueBtn.style.display=canContinue?'':'none';
+    overlay.className='overlay show';
+  }
+  function doMove(dir){
+    if(over)return;
+    var res=moveGrid(grid,dir);
+    if(!res.moved)return;
+    history.push({grid:cloneGrid(grid),score:score});
+    if(history.length>50)history.shift();
+    grid=res.grid;score+=res.gained;
+    var cell=addRandom(grid);
+    render(cell);
+    if(!won&&maxTile(grid)>=2048){
+      won=true;
+      if(!keepPlaying){showOverlay('你赢了！','拼出了 2048，本局分数 '+score+'。',true);return;}
+    }
+    if(!hasMoves(grid)){
+      over=true;
+      showOverlay('游戏结束','本局分数 '+score+'，最高分 '+best+'。',false);
+    }
+  }
+  document.getElementById('newBtn').addEventListener('click',newGame);
+  document.getElementById('againBtn').addEventListener('click',newGame);
+  continueBtn.addEventListener('click',function(){
+    keepPlaying=true;overlay.className='overlay';
+    if(!hasMoves(grid)){over=true;showOverlay('游戏结束','本局分数 '+score+'，最高分 '+best+'。',false);}
+  });
+  document.getElementById('undoBtn').addEventListener('click',function(){
+    var prev=history.pop();
+    if(!prev)return;
+    grid=prev.grid;score=prev.score;over=false;
+    overlay.className='overlay';
+    render(null);
+  });
+  var keyMap={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3,
+    a:0,d:1,w:2,s:3,A:0,D:1,W:2,S:3};
+  document.addEventListener('keydown',function(e){
+    if(e.key in keyMap){e.preventDefault();doMove(keyMap[e.key]);}
+  });
+  var startX=0,startY=0;
+  boardEl.addEventListener('touchstart',function(e){
+    startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+  },{passive:true});
+  boardEl.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-startX;
+    var dy=e.changedTouches[0].clientY-startY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    if(Math.abs(dx)>Math.abs(dy))doMove(dx>0?1:0);
+    else doMove(dy>0?3:2);
+  },{passive:true});
+  newGame();
+})();
+</script>
+</body>
+</html>
